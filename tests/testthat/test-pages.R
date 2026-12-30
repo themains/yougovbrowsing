@@ -1,7 +1,7 @@
 pages <- data.frame(
   caseid = c(1, 1, 1, 2),
   private_domain = c("a.test", "a.test", "b.test", NA),
-  category = "News",
+  category = c("News", "News", "", "News"),
   session_start_time = "2022-06-01 09:00:00",
   page_duration = c(10, 0, 5, 7)
 )
@@ -16,6 +16,7 @@ test_that("each page is one visit, in either file format", {
     expect_equal(counts$visits, c(2, 1, 1))
     expect_equal(counts$seconds, c(10, 5, 7))
     expect_true(is.na(counts$private_domain[3]))
+    expect_equal(is.na(read_page_visits(path)$category), c(FALSE, FALSE, TRUE, FALSE))
   }
 })
 

@@ -14,7 +14,8 @@ page_columns <- c(
 #'
 #' @param path Web export, as CSV (optionally compressed) or Parquet.
 #' @return A tibble with one row per page: `caseid`, `private_domain`,
-#'   `category`, `started_at_local` and `seconds`. A blank domain is `NA`.
+#'   `category`, `started_at_local` and `seconds`. A blank domain or
+#'   category is `NA`.
 #' @export
 read_page_visits <- function(path) {
   is_parquet <- grepl("[.]parquet$", path)
@@ -41,7 +42,9 @@ read_page_visits <- function(path) {
   }
   pages |>
     dplyr::rename(dplyr::all_of(page_columns)) |>
-    dplyr::mutate(private_domain = dplyr::na_if(.data$private_domain, ""))
+    dplyr::mutate(dplyr::across(
+      c("private_domain", "category"), \(x) dplyr::na_if(x, "")
+    ))
 }
 
 #' Count pages and seconds
