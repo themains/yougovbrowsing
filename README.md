@@ -13,11 +13,12 @@ Rscript scripts/build_tables.R path/to/raw
 |---|---|
 | `data/release/respondents.parquet` | person, with coded demographics |
 | `data/release/visits.parquet` | person and domain, with visits and seconds |
+| `data/restricted/respondents.parquet` | person, adding 7-point party, 2020 vote and state |
 | `data/restricted/pages.parquet` | page |
 
 A visit is one page in the RealityMine web export. The desktop and mobile exports
 summarize sessions of those same pages, so `read_page_visits()` rejects them.
 Ages are as of 2022. Codes follow the YouGov codebook.
 
-The tables describe individuals, so git ignores `data/`. The respondent table keeps
-only the columns the papers use and leaves out state, detailed party and vote.
+The tables describe individuals, so git ignores `data/`. The released respondent
+table leaves out state, detailed party and vote.
