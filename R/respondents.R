@@ -4,7 +4,8 @@ education_labels <- c(
 )
 region_labels <- c("Northeast", "Midwest", "South", "West")
 party_labels <- rep(c("Democrat", "Independent", "Republican"), c(3, 1, 3))
-age_breaks <- c(1929, 1958, 1973, 1988, 1998, 2003)
+# Birth years, grouped by the age reached in 2022, the year of observation.
+age_breaks <- c(1929, 1957, 1972, 1987, 1997, 2003)
 age_labels <- c("65+", "50-64", "35-49", "25-34", "<25")
 
 #' Code the YouGov profile
