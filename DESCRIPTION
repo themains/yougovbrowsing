@@ -1,0 +1,22 @@
+Package: yougovbrowsing
+Title: Page Visits and Demographics for the June 2022 YouGov Browsing Panel
+Version: 0.1.0
+Authors@R: person("Gaurav", "Sood", role = c("aut", "cre"), email = "gsood07@gmail.com")
+Description: Reads the RealityMine web export and the YouGov profile behind
+    several papers on web browsing, counts each page once, and codes party,
+    race, education, age and region the same way in every paper.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    arrow,
+    dplyr,
+    readr,
+    rlang
+Suggests:
+    lintr,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0
