@@ -2,3 +2,5 @@
 ^\.lintr$
 ^\.github$
 ^README\.md$
+^data$
+^scripts$
