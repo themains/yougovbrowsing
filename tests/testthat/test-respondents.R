@@ -8,7 +8,7 @@ test_that("codes follow the codebook", {
   expect_equal(as.character(coded$race), c("White", "Asian", "Other", "Other"))
   expect_equal(
     as.character(coded$education),
-    c("HS or Below", "Some college", "College", "Postgrad")
+    c("HS or Below", "Some college or 2-year degree", "College", "Postgrad")
   )
   expect_equal(
     as.character(coded$party), c("Democrat", "Independent", "Republican", NA)

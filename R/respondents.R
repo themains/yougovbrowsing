@@ -1,6 +1,6 @@
 race_labels <- c("White", "Black", "Hispanic", "Asian", rep("Other", 4))
 education_labels <- c(
-  "HS or Below", "HS or Below", "Some college", "Some college", "College", "Postgrad"
+  rep("HS or Below", 2), rep("Some college or 2-year degree", 2), "College", "Postgrad"
 )
 region_labels <- c("Northeast", "Midwest", "South", "West")
 party_labels <- rep(c("Democrat", "Independent", "Republican"), c(3, 1, 3))
@@ -9,7 +9,8 @@ age_labels <- c("65+", "50-64", "35-49", "25-34", "<25")
 
 #' Code the YouGov profile
 #'
-#' Codes follow the YouGov codebook. A 2-year degree (code 4) is "Some college".
+#' Codes follow the YouGov codebook. A 2-year degree (code 4) is grouped with
+#' some college.
 #' Party counts leaners as partisans; "not sure" and no answer are `NA`.
 #' The first level of each factor is the reference category in the papers.
 #'

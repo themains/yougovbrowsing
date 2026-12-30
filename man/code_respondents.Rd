@@ -13,7 +13,8 @@ code_respondents(profile)
 \code{profile} with \code{gender}, \code{race}, \code{education}, \code{age_group}, \code{region}
 }
 \description{
-Codes follow the YouGov codebook. A 2-year degree (code 4) is "Some college".
+Codes follow the YouGov codebook. A 2-year degree (code 4) is grouped with
+some college.
 Party counts leaners as partisans; "not sure" and no answer are \code{NA}.
 The first level of each factor is the reference category in the papers.
 }
