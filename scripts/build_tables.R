@@ -15,7 +15,11 @@ stopifnot(length(raw) == 1, dir.exists(raw))
 
 respondents <- file.path(raw, "profile.csv") |>
   readr::read_csv(show_col_types = FALSE) |>
-  code_respondents()
+  code_respondents() |>
+  # Only what the papers use. State, detailed party and vote stay in the raw file.
+  dplyr::select(
+    caseid, birthyr, age_group, gender, race, educ, education, region, party
+  )
 
 pages <- file.path(raw, "realityMine_web_2022-06-01_2022-06-30.parquet") |>
   read_page_visits()

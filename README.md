@@ -18,3 +18,6 @@ Rscript scripts/build_tables.R path/to/raw
 A visit is one page in the RealityMine web export. The desktop and mobile exports
 summarize sessions of those same pages, so `read_page_visits()` rejects them.
 Ages are as of 2022. Codes follow the YouGov codebook.
+
+The tables describe individuals, so git ignores `data/`. The respondent table keeps
+only the columns the papers use and leaves out state, detailed party and vote.
