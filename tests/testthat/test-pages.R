@@ -27,3 +27,14 @@ test_that("a session export is rejected", {
   )
   expect_error(read_page_visits(path), "not the RealityMine web export")
 })
+
+test_that("entirely blank CSV categories and domains remain missing text", {
+  path <- withr::local_tempfile(fileext = ".csv")
+  for (field in c("category", "private_domain")) {
+    export <- pages
+    export[[field]] <- ""
+    readr::write_csv(export, path)
+    visits <- read_page_visits(path)
+    expect_identical(visits[[field]], rep(NA_character_, nrow(pages)))
+  }
+})

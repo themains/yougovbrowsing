@@ -37,6 +37,10 @@ read_page_visits <- function(path) {
     readr::read_csv(
       path,
       col_select = dplyr::all_of(unname(page_columns)),
+      col_types = readr::cols(
+        private_domain = readr::col_character(),
+        category = readr::col_character()
+      ),
       show_col_types = FALSE
     )
   }
