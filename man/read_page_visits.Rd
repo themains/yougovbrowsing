@@ -11,7 +11,8 @@ read_page_visits(path)
 }
 \value{
 A tibble with one row per page: \code{caseid}, \code{private_domain},
-\code{category}, \code{started_at_local} and \code{seconds}. A blank domain is \code{NA}.
+\code{category}, \code{started_at_local} and \code{seconds}. A blank domain or
+category is \code{NA}.
 }
 \description{
 Each row of the web export is one page. The separate desktop and mobile

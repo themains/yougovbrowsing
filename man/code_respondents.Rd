@@ -10,7 +10,9 @@ code_respondents(profile)
 \item{profile}{YouGov profile, one row per person.}
 }
 \value{
-\code{profile} with \code{gender}, \code{race}, \code{education}, \code{age_group}, \code{region}
+\code{profile} with \code{gender}, \code{race}, \code{education}, \code{age_group}, \code{region},
+\code{party}, \code{party_7} (1, strong Democrat, to 7, strong Republican) and
+\code{vote_2020}.
 }
 \description{
 Codes follow the YouGov codebook. A 2-year degree (code 4) is grouped with
